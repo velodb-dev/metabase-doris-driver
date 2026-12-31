@@ -19,7 +19,7 @@ under the License.
 
 # Metabase Doris Driver
 
-[![CI](https://github.com/xylaaaaa/metabase-doris-driver/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/xylaaaaa/metabase-doris-driver/actions/workflows/ci.yml)
+[![CI](https://github.com/velodb-dev/metabase-doris-driver/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/velodb-dev/metabase-doris-driver/actions/workflows/ci.yml)
 
 A standalone, analytics-focused Metabase community driver for Apache Doris. It connects to a Doris FE through the MySQL
 protocol and models Doris metadata as `catalog -> database -> table`.

@@ -16,11 +16,7 @@ Build the source-only community-driver JAR and inspect its required entries:
 
 ```bash
 clojure -T:build jar
-test -f target/doris.metabase-driver.jar
-jar tf target/doris.metabase-driver.jar | grep -q 'metabase-plugin.yaml'
-jar tf target/doris.metabase-driver.jar | grep -q 'metabase/driver/doris.clj'
-jar tf target/doris.metabase-driver.jar | grep -q 'META-INF/LICENSE.txt'
-jar tf target/doris.metabase-driver.jar | grep -q 'META-INF/NOTICE.txt'
+bash scripts/check-driver-jar.sh
 ```
 
 ## Automated Driver Suite
