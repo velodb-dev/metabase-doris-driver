@@ -121,10 +121,7 @@ jobs:
 
       - name: Prepare release artifact
         run: |
-          jar tf target/doris.metabase-driver.jar | grep -q 'metabase-plugin.yaml'
-          jar tf target/doris.metabase-driver.jar | grep -q 'metabase/driver/doris.clj'
-          jar tf target/doris.metabase-driver.jar | grep -q 'META-INF/LICENSE.txt'
-          jar tf target/doris.metabase-driver.jar | grep -q 'META-INF/NOTICE.txt'
+          bash scripts/check-driver-jar.sh
           mv target/doris.metabase-driver.jar \
              target/${{ steps.version.outputs.artifact }}
           cd target

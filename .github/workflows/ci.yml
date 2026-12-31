@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - master
+      - main
   pull_request:
   workflow_dispatch:
 
@@ -55,22 +55,13 @@ jobs:
         run: clojure -T:build jar
 
       - name: Check generated artifact
-        run: |
-          test -f target/doris.metabase-driver.jar
-          jar tf target/doris.metabase-driver.jar | grep -q 'metabase-plugin.yaml'
-          jar tf target/doris.metabase-driver.jar | grep -q 'metabase/driver/doris.clj'
-          jar tf target/doris.metabase-driver.jar | grep -q 'META-INF/LICENSE.txt'
-          jar tf target/doris.metabase-driver.jar | grep -q 'META-INF/NOTICE.txt'
+        run: bash scripts/check-driver-jar.sh
 
       - name: Run unit tests against Metabase ${{ matrix.metabase-version }}
         run: bash scripts/run-unit-tests.sh
 
       - name: Validate shell scripts
-        run: |
-          bash -n run-local-metabase.sh
-          bash -n scripts/run-unit-tests.sh
-          bash -n scripts/validate-local.sh
-          bash -n scripts/validate-external-catalog.sh
+        run: git ls-files -z -- '*.sh' | xargs -0 -r -n 1 bash -n
 
       - name: Validate YAML manifests
         run: |
